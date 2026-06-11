@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 - GeoJSON 数据加载</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 20000 },
+            zoom: 9,
+            layers: []
+        });
+
+        // GeoJSON 数据对象
+        const geojsonData = {
+            // GeoJSON 标准格式
+            type: 'FeatureCollection',
+            features: [
+                {
+                    type: 'Feature',
+                    properties: {
+                        name: '示例点1',
+                        type: 'point'
+                    },
+                    geometry: {
+                        type: 'Point',
+                        coordinates: [117.17, 31.83, 0]
+                    }
+                },
+                {
+                    type: 'Feature',
+                    properties: {
+                        name: '示例线1',
+                        type: 'polyline'
+                    },
+                    geometry: {
+                        type: 'LineString',
+                        coordinates: [
+                            [117.10, 31.80, 0],
+                            [117.20, 31.85, 0],
+                            [117.30, 31.78, 0]
+                        ]
+                    }
+                },
+                {
+                    type: 'Feature',
+                    properties: {
+                        name: '示例区1',
+                        type: 'polygon'
+                    },
+                    geometry: {
+                        type: 'Polygon',
+                        coordinates: [[
+                            [117.15, 31.88, 0],
+                            [117.25, 31.88, 0],
+                            [117.25, 31.80, 0],
+                            [117.15, 31.80, 0],
+                            [117.15, 31.88, 0]
+                        ]]
+                    }
+                }
+            ]
+        };
+
+        // 方式一：直接加载 GeoJSON 对象
+        const geojsonLayer = new mars3d.layer.GeoJSONLayer({
+            // GeoJSON 数据（对象或URL）
+            data: geojsonData,
+            // 自动样式配置
+            autoStyle: function (feature) {
+                const type = feature.properties.type;
+                if (type === 'point') {
+                    return { color: '#ff0000', pixelSize: 10 };
+                } else if (type === 'polyline') {
+                    return { color: '#3388ff', width: 3 };
+                } else if (type === 'polygon') {
+                    return { color: '#00ff00', opacity: 0.5 };
+                }
+            },
+            // 转换坐标回调（如果需要）
+            coordsToFormat: function (coords) {
+                return coords;
+            }
+        });
+        map.addLayer(geojsonLayer);
+
+        // 方式二：从 URL 加载 GeoJSON
+        // const geojsonLayer2 = new mars3d.layer.GeoJSONLayer({
+        //     url: 'path/to/data.geojson',
+        //     autoStyle: { color: '#3388ff', width: 2 }
+        // });
+        // map.addLayer(geojsonLayer2);
+
+        // 加载完成事件
+        geojsonLayer.on('load', function (event) {
+            console.log('GeoJSON 加载完成', event);
+        });
+    </script>
+</body>
+</html>

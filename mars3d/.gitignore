@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+.sisyphus
+references/mars3d-index.json

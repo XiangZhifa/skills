@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - ArcGIS 图层</title>
+    <!-- 引入 Mars3D CSS 样式 -->
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 5566 },
+            zoom: 10,
+            layers: []
+        });
+
+        // 添加 ArcGIS 地图服务图层
+        const arcgisLayer = new mars3d.layer.ArcGISLayer({
+            // ArcGIS REST 服务地址
+            url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
+            // 图层名称（可选）
+            name: 'ArcGIS影像',
+            // 图层透明度（可选）
+            opacity: 1.0,
+            // 是否可见（可选）
+            visible: true
+        });
+
+        // 将图层添加到地图
+        map.addLayer(arcgisLayer);
+
+        // 也可以添加其他 ArcGIS 服务类型
+        // 矢量街道地图
+        const arcgisVectorLayer = new mars3d.layer.ArcGISLayer({
+            url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer',
+            name: 'ArcGIS矢量街道'
+        });
+        map.addLayer(arcgisVectorLayer);
+    </script>
+</body>
+</html>

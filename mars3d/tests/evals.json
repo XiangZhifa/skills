@@ -1,0 +1,118 @@
+{
+  "testCases": [
+    {
+      "id": "TC-01",
+      "description": "API search - PolylineEntity query",
+      "command": "query PolylineEntity",
+      "expected": {
+        "className": "PolylineEntity",
+        "hasHtmlFile": true,
+        "hasConstructor": true,
+        "descriptionContains": "折线"
+      }
+    },
+    {
+      "id": "TC-02",
+      "description": "Code generation - red polyline",
+      "command": "search polyline",
+      "expected": {
+        "resultsCount": 5,
+        "containsPolylineEntity": true
+      }
+    },
+    {
+      "id": "TC-03",
+      "description": "Architecture explanation",
+      "command": "dump-hierarchy",
+      "expected": {
+        "hasHierarchy": true,
+        "containsBaseClass": true,
+        "containsMap": true
+      }
+    },
+    {
+      "id": "TC-04",
+      "description": "Guided task - ArcGIS layer",
+      "command": "query ArcGisLayer",
+      "expected": {
+        "className": "ArcGisLayer",
+        "hasHtmlFile": true,
+        "hasConstructor": true
+      }
+    },
+    {
+      "id": "TC-05",
+      "description": "Unknown class handling",
+      "command": "query NonExistentClass",
+      "expected": {
+        "errorContains": "not found"
+      }
+    },
+    {
+      "id": "TC-06",
+      "description": "Index staleness detection",
+      "command": "verify",
+      "expected": {
+        "hasIndexStats": true,
+        "hasClassCount": true
+      }
+    },
+    {
+      "id": "TC-07",
+      "description": "Skill level detection - performance keyword",
+      "command": "search performance",
+      "expected": {
+        "hasResults": true
+      }
+    },
+    {
+      "id": "TC-08",
+      "description": "Index/HTML consistency check",
+      "command": "verify",
+      "expected": {
+        "indexHtmlMatch": true,
+        "classCount": 399
+      }
+    },
+    {
+      "id": "TC-09",
+      "description": "Examples catalog search - find polyline example",
+      "command": "find-example polyline 3",
+      "expected": {
+        "isArray": true,
+        "minResults": 3,
+        "firstResultHasFields": ["title", "category", "fileName", "path", "mainPath", "hasPannel"],
+        "firstTitleContains": "Polyline"
+      }
+    },
+    {
+      "id": "TC-10",
+      "description": "Examples catalog search - Chinese keyword heatmap",
+      "command": "find-example 热力图 5",
+      "expected": {
+        "isArray": true,
+        "minResults": 4,
+        "topCategoryContains": "可视化",
+        "titlesIncludeHeatmap": 4
+      }
+    },
+    {
+      "id": "TC-11",
+      "description": "Examples catalog search - no match returns empty array",
+      "command": "find-example zzzzNoMatchKeyword 5",
+      "expected": {
+        "isArray": true,
+        "resultsLength": 0
+      }
+    },
+    {
+      "id": "TC-12",
+      "description": "Examples catalog search - missing keyword errors",
+      "command": "find-example",
+      "expected": {
+        "exitCodeNonZero": true,
+        "errorContains": "keyword"
+      }
+    }
+  ]
+}

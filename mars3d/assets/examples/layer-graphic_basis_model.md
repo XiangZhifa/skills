@@ -1,0 +1,489 @@
+# glTF小模型 数据图层
+
+> **分类路径**: 矢量图层 > 基础矢量图层  
+> **Main 路径**: `layer-graphic/basis/model`  
+> **缩略图**: `layerg-basis-model.jpg`  
+
+## 元数据
+
+| 字段 | 值 |
+| --- | --- |
+| hasPannel | ✅ 是 |
+
+## 资源文件
+
+| 文件 | 大小 (字节) |
+| --- | --- |
+| `index.html` | 5514 |
+| `index.tsx` | 956 |
+| `index.vue` | 1082 |
+| `map.js` | 7247 |
+
+## map.js
+
+```javascript
+import * as mars3d from "mars3d"
+
+export let map // mars3d.Map三维地图对象
+export let graphicLayer
+export const eventTarget = new mars3d.BaseClass() // 事件对象，用于抛出事件到面板中
+
+// 需要覆盖config.json中地图属性参数（当前示例框架中自动处理合并）
+export const mapOptions = {
+  scene: {
+    center: { lat: 31.799033, lng: 117.177563, alt: 4324.03, heading: 0, pitch: -45, roll: 0 },
+    fxaa: true
+  }
+}
+
+/**
+ * 初始化地图业务，生命周期钩子函数（必须）
+ * 框架在地图初始化完成后自动调用该函数
+ * @param {mars3d.Map} mapInstance 地图对象
+ * @returns {void} 无
+ */
+export function onMounted(mapInstance) {
+  map = mapInstance // 记录首次创建的map
+
+  map.fixedLight = true // 固定光照，避免gltf模型随时间存在亮度不一致。
+
+  showShanghaiDemo()
+}
+
+/**
+ * 释放当前地图业务的生命周期函数
+ * @returns {void} 无
+ */
+export function onUnmounted() {
+  map = null
+}
+
+export function removeLayer() {
+  map.trackedEntity = null
+  if (graphicLayer) {
+    map.removeLayer(graphicLayer, true)
+    graphicLayer = null
+  }
+
+  // 重置状态
+  eventTarget.fire("defuatData", {
+    enabledShowHide: true,
+    enabledPopup: true,
+    enabledTooltip: false,
+    enabledRightMenu: false
+  })
+}
+
+// 示例：上海
+export function showShanghaiDemo() {
+  removeLayer()
+
+  // 创建gltf模型，
+  graphicLayer = new mars3d.layer.GraphicLayer({
+    name: "上海浦东",
+    data: [
+      {
+        type: "modelP",
+        position: [121.507762, 31.233975, 200],
+        style: {
+          url: "//data.mars3d.cn/gltf/mars/shanghai/scene.gltf",
+          scale: 520,
+          heading: 215
+        }
+      }
+    ],
+    center: { lat: 31.251138, lng: 121.463588, alt: 1729.97, heading: 110.7, pitch: -25, roll: 0.2 },
+    popup: "上海浦东模型",
+    flyTo: true
+  })
+  map.addLayer(graphicLayer)
+
+  // 绑定事件
+  graphicLayer.on(mars3d.EventType.click, function (event) {
+    console.log("单击了图层", event)
+  })
+}
+
+// 示例：骨骼动画
+export function showDonghuaDemo() {
+  removeLayer()
+
+  // 创建gltf模型
+  graphicLayer = new mars3d.layer.GraphicLayer({
+    name: "骨骼动画",
+    data: [
+      {
+        type: "modelP",
+        position: [117.170624, 31.840666, 278.66],
+        style: {
+          url: "//data.mars3d.cn/gltf/mars/fengche.gltf",
+          scale: 200,
+          heading: 270
+        }
+      },
+      {
+        type: "modelP",
+        position: [117.184442, 31.842172, 33.92],
+        style: {
+          url: "//data.mars3d.cn/gltf/mars/firedrill/xiaofangyuan-run.gltf",
+          scale: 300
+        }
+      }
+    ],
+    center: { lat: 31.817737, lng: 117.179117, alt: 1810, heading: 0, pitch: -30, roll: 0 },
+    flyTo: true
+  })
+  map.addLayer(graphicLayer)
+
+  // 绑定事件
+  graphicLayer.on(mars3d.EventType.load, function (event) {
+    console.log("数据加载完成", event)
+  })
+  graphicLayer.on(mars3d.EventType.click, function (event) {
+    console.log("单击了图层", event)
+  })
+}
+
+// 风力发电机
+export function showFenliDemo() {
+  removeLayer()
+
+  const positions = [
+    { lng: 112.227630577, lat: 39.0613382363999, alt: 1815 },
+    { lng: 112.229302206, lat: 39.0579481036999, alt: 1827 },
+    { lng: 112.226596341, lat: 39.0584773033999, alt: 1849 },
+    { lng: 112.22511174, lat: 39.0574840383999, alt: 1866 },
+    { lng: 112.225476722, lat: 39.0550566812, alt: 1866 },
+    { lng: 112.225643865, lat: 39.0532631538, alt: 1899 },
+    { lng: 112.229228645, lat: 39.0525930380999, alt: 1880 },
+    { lng: 112.224976033, lat: 39.0502488098, alt: 1926 },
+    { lng: 112.225661372999, lat: 39.0484097539999, alt: 1948 },
+    { lng: 112.229409737, lat: 39.0474211486, alt: 1910 },
+    { lng: 112.224894212, lat: 39.0464248147999, alt: 1983 },
+    { lng: 112.224022809, lat: 39.0436919592999, alt: 2036 },
+    { lng: 112.224492463, lat: 39.0413040158, alt: 2036 },
+    { lng: 112.223470676999, lat: 39.0381470684, alt: 2038 },
+    { lng: 112.220336836, lat: 39.039450506, alt: 2071 },
+    { lng: 112.221019662, lat: 39.0367113260999, alt: 2063 },
+    { lng: 112.221282611, lat: 39.045567662, alt: 2026 },
+    { lng: 112.221147308, lat: 39.0439265946, alt: 2048 },
+    { lng: 112.2216533, lat: 39.041840792, alt: 2056 },
+    { lng: 112.222813848, lat: 39.0343489941, alt: 2075 },
+    { lng: 112.225573092, lat: 39.0307660108, alt: 2015 },
+    { lng: 112.220069655, lat: 39.0323883292, alt: 2022 },
+    { lng: 112.217448043999, lat: 39.0310627231, alt: 2021 },
+    { lng: 112.230322327, lat: 39.0281575923999, alt: 1965 }
+  ]
+
+  const arr = []
+  positions.forEach((item) => {
+    arr.push({
+      type: "modelP",
+      position: item,
+      style: {
+        url: "//data.mars3d.cn/gltf/mars/fengche.gltf",
+        scale: 40,
+        heading: 135,
+        minimumPixelSize: 30,
+        clampToGround: true
+      }
+    })
+  })
+
+  // 创建gltf模型
+  graphicLayer = new mars3d.layer.GraphicLayer({
+    name: "风力发电机",
+    data: arr,
+    center: { lat: 39.066518, lng: 112.245269, alt: 2913, heading: 226, pitch: -21, roll: 0 },
+    flyTo: true
+  })
+  map.addLayer(graphicLayer)
+
+  // 绑定事件
+  graphicLayer.on(mars3d.EventType.click, function (event) {
+    console.log("单击了图层", event)
+  })
+}
+
+// 光伏电场
+export function showGuangfu() {
+  removeLayer()
+
+  // 创建图层
+  graphicLayer = new mars3d.layer.GraphicLayer({
+    name: "光伏电场",
+    center: { lat: 42.786315, lng: 93.105225, alt: 2095, heading: 57, pitch: -44 },
+    flyTo: true
+  })
+  map.addLayer(graphicLayer)
+
+  // 绑定事件
+  graphicLayer.on(mars3d.EventType.click, function (event) {
+    console.log("单击了图层", event)
+  })
+
+  // 构造数据
+  const longitudeString = 93.1214
+  const latitudeString = 42.7863
+  const height = 678
+  const heading = 0
+  // 光伏电厂位置太阳能电池板位置
+  for (let i = 0; i < 120; i++) {
+    let point
+    if (i < 20) {
+      point = { lng: longitudeString, lat: latitudeString + i / 1000, alt: height }
+    } else if (i < 40) {
+      point = { lng: longitudeString - 0.00082, lat: latitudeString + (i - 20) / 1000, alt: height }
+    } else if (i < 60) {
+      point = { lng: longitudeString - 0.00164, lat: latitudeString + (i - 40) / 1000, alt: height }
+    } else if (i < 80) {
+      point = { lng: longitudeString - 0.00256, lat: latitudeString + (i - 60) / 1000, alt: height }
+    } else if (i < 100) {
+      point = { lng: longitudeString - 0.00338, lat: latitudeString + (i - 80) / 1000, alt: height }
+    } else if (i < 120) {
+      point = { lng: longitudeString - 0.0042, lat: latitudeString + (i - 100) / 1000, alt: height }
+    }
+
+    const graphic = new mars3d.graphic.ModelPrimitive({
+      name: "风机",
+      position: point,
+      style: {
+        url: "//data.mars3d.cn/gltf/mars/taiyang/taiyang.gltf",
+        scale: 1,
+        heading: heading,
+        minimumPixelSize: 30,
+        clampToGround: true
+      }
+    })
+    graphicLayer.addGraphic(graphic)
+  }
+}
+
+```
+
+
+## index.html
+
+```html
+<!-- 2017-12-4 14:24:12 | 修改 木遥（微信:  http://marsgis.cn/weixin.html ） -->
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=0,minimum-scale=1.0,maximum-scale=1.0" />
+  <meta name="apple-touch-fullscreen" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="x5-fullscreen" content="true" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+
+  <!-- 标题及搜索关键字 -->
+  <meta name="keywords" content="火星科技,cesium,3D,GIS,marsgis,三维,地球,地图,开发,框架,系统,示例,资料,模型,离线,外包,合肥,安徽,中国" />
+  <meta name="description"
+    content="火星科技 合肥火星 合肥火星科技 合肥火星科技有限公司 leaflet leaflet框架 leaflet开发 cesium cesium开发 cesium框架 三维 地球 模型  gis marsgis 地图离线 地图开发 地图框架 地图外包 框架 开发 外包  地图离线 二维地图 三维地图 全景漫游 地理信息系统 云GIS 三维GIS GIS平台 WebGIS" />
+
+  <link rel="shortcut icon" type="image/x-icon" href="/img/favicon/favicon.ico" />
+  <title>glTF 小模型图层 | Mars3D | 三维地图 | 火星科技 | 合肥火星科技有限公司</title>
+
+  <script type="text/javascript" src="/lib/include-lib.js" libpath="/lib/"
+    include="jquery,layer,toastr,jquery.range,font-awesome,bootstrap,layer,haoutil,mars3d"></script>
+
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<style>
+  .LayerPannel{
+    display: flex;
+    margin-top: 10px;
+  }
+</style>
+
+<body class="dark">
+  <div id="mars3dContainer" class="mars3d-container"></div>
+
+  <div id="viewSL" class="infoview">
+    glTF示例：
+    <input type="button" class="btn btn-primary" value="上海浦东" onclick="showShanghaiDemo()" />
+    <input type="button" class="btn btn-primary" value="动画模型" onclick="showDonghuaDemo()" />
+    <input type="button" class="btn btn-primary" value="风力发电机" onclick="showFenliDemo()" />
+    <input type="button" class="btn btn-primary" value="光伏电场" onclick="showGuangfu()" />
+    <input type="button" class="btn btn-warning" value="清除" onclick="removeLayer()" />
+
+
+    <div class="LayerPannel">
+      图层交互：
+      <div class="checkbox checkbox-primary checkbox-inline">
+        <input id="enabledShowHide" class="styled" type="checkbox" checked />
+        <label for="enabledShowHide"> 显示 </label>
+      </div>
+      <div class="checkbox checkbox-primary checkbox-inline">
+        <input id="enabledPopup" class="styled" type="checkbox" checked />
+        <label for="enabledPopup"> 单击Popup </label>
+      </div>
+      <div class="checkbox checkbox-primary checkbox-inline">
+        <input id="enabledTooltip" class="styled" type="checkbox" />
+        <label for="enabledTooltip"> 移入Tooltip </label>
+      </div>
+      <div class="checkbox checkbox-primary checkbox-inline">
+        <input id="enabledRightMenu" class="styled" type="checkbox" />
+        <label for="enabledRightMenu"> 右键菜单绑定 </label>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="/js/common.js"></script>
+  <script src="./map.js"></script>
+  <script src="/js/graphic_layer_state.js"></script>
+
+  <script type="text/javascript">
+    "use script" //开发环境建议开启严格模式
+    function initUI() {
+      // bindAttributePannel()
+      setTimeout(() => {
+        if (graphicLayer) {
+          $("#enabledShowHide").attr("checked", graphicLayer.show)
+          $("#enabledPopup").attr("checked", graphicLayer.hasPopup())
+          $("#enabledTooltip").attr("checked", graphicLayer.hasTooltip())
+          $("#enabledRightMenu").attr("checked", graphicLayer.hasContextMenu())
+        }
+      }, 500)
+
+      // 图层状态
+      $("#enabledShowHide").change(function () {
+        let val = $(this).is(":checked")
+        graphicLayer.show = val
+      })
+    }
+
+    // 图层交互
+    $("#enabledPopup").change(function () {
+      let val = $(this).is(":checked")
+
+      if (val) {
+        bindLayerPopup() //map.js中不绑定Popup,可以使用graphic_layer_state.js中的bindLayerPopup2
+      } else {
+        graphicLayer.unbindPopup()
+      }
+    })
+
+    $("#enabledTooltip").change(function () {
+      let val = $(this).is(":checked")
+
+      if (val) {
+        graphicLayer.bindTooltip(
+          function (event) {
+            const attr = getAttrForEvent(event)
+            attr["类型"] = event.graphic?.type
+            attr["来源"] = "我是layer上绑定的Toolip"
+            attr["备注"] = "我支持鼠标移入交互"
+
+            return mars3d.Util.getTemplateHtml({ title: "矢量图层", template: "all", attr: attr })
+          },
+          { pointerEvents: true }
+        )
+      } else {
+        graphicLayer.unbindTooltip()
+      }
+    })
+
+    $("#enabledRightMenu").change(function () {
+      let val = $(this).is(":checked")
+
+      if (val) {
+        bindLayerContextMenu2() //map.js中不绑定ContextMenu,可以使用graphic_layer_state.js中的bindLayerContextMenu2
+      } else {
+        graphicLayer.unbindContextMenu(true)
+      }
+    })
+  </script>
+</body>
+
+</html>
+
+```
+
+
+## index.tsx (React)
+
+```tsx
+import { LayerState } from "@mars/components/MarsSample/LayerState.jsx"
+import { MarsButton, MarsPannel } from "@mars/components/MarsUI"
+import { Space } from "antd"
+import * as mapWork from "./map.js"
+
+function UIComponent() {
+  return (
+    <MarsPannel visible={true} right={10} top={10} width={440} height={100}>
+      <Space>
+        <MarsButton onClick={() => mapWork.showFenliDemo()}>风力发电机</MarsButton>
+        <MarsButton onClick={() => mapWork.showShanghaiDemo()}>上海浦东</MarsButton>
+        <MarsButton onClick={() => mapWork.showDonghuaDemo()}>动画模型</MarsButton>
+        <MarsButton onClick={() => mapWork.showGuangfu()}>光伏电场</MarsButton>
+        <MarsButton onClick={() => mapWork.removeLayer()}>清除</MarsButton>
+      </Space>
+      <div className="f-pt">
+        <LayerState label="" direction="horizontal"></LayerState>
+      </div>
+    </MarsPannel>
+  )
+}
+
+export default UIComponent
+
+```
+
+
+## index.vue (Vue)
+
+```vue
+<template>
+  <mars-dialog :visible="true" right="10" top="10">
+    <a-space>
+      <mars-button @click="showFenliDemo">风力发电机</mars-button>
+      <mars-button @click="showShanghaiDemo">上海浦东</mars-button>
+      <mars-button @click="showDonghuaDemo">动画模型</mars-button>
+      <mars-button @click="showGuangfu">光伏电场</mars-button>
+      <mars-button @click="removeLayer">清除</mars-button>
+    </a-space>
+
+    <div class="f-pt">
+      <layer-state label="" />
+    </div>
+  </mars-dialog>
+</template>
+
+<script lang="ts" setup>
+import LayerState from "@mars/components/mars-sample/layer-state.vue"
+import * as mapWork from "./map.js"
+
+const showShanghaiDemo = () => {
+  mapWork.showShanghaiDemo()
+}
+
+const showDonghuaDemo = () => {
+  mapWork.showDonghuaDemo()
+}
+
+const showFenliDemo = () => {
+  mapWork.showFenliDemo()
+}
+
+const showGuangfu = () => {
+  mapWork.showGuangfu()
+}
+
+const removeLayer = () => {
+  mapWork.removeLayer()
+}
+</script>
+<style scoped lang="less">
+.ant-space {
+  display: grid;
+}
+</style>
+
+```
+

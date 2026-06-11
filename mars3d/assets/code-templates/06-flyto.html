@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 - 飞行定位</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        /* 飞行控制按钮样式 */
+        .control-panel {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .control-panel button {
+            display: block;
+            margin: 5px 0;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <div class="control-panel">
+        <button onclick="flyToLocation()">飞行到合肥</button>
+        <button onclick="flyToMultiple()">多点飞行</button>
+        <button onclick="flyToBaidu()">飞行到百度</button>
+        <button onclick="resetView()">重置视角</button>
+    </div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 5566 },
+            zoom: 10,
+            layers: []
+        });
+
+        // 飞行到指定位置
+        function flyToLocation() {
+            map.flyTo({
+                // 目标中心点
+                center: { lat: 31.85, lng: 117.28, alt: 2000 },
+                // 缩放级别
+                zoom: 12,
+                // 飞行时间（秒）
+                duration: 2,
+                // 飞行曲线效果
+                easing: mars3d.EasingFunction.QuadraticInOut
+            });
+        }
+
+        // 多点依次飞行
+        function flyToMultiple() {
+            const points = [
+                { lat: 31.85, lng: 117.28, alt: 2000, name: '第一站' },
+                { lat: 31.80, lng: 117.20, alt: 3000, name: '第二站' },
+                { lat: 31.88, lng: 117.15, alt: 1500, name: '第三站' }
+            ];
+
+            let index = 0;
+
+            function flyNext() {
+                if (index >= points.length) return;
+
+                const point = points[index];
+                map.flyTo({
+                    center: { lat: point.lat, lng: point.lng, alt: point.alt },
+                    duration: 1.5,
+                    complete: function () {
+                        index++;
+                        setTimeout(flyNext, 500);
+                    }
+                });
+            }
+
+            flyNext();
+        }
+
+        // 飞行到百度坐标点
+        function flyToBaidu() {
+            // 如果使用百度坐标，需要先转换坐标
+            map.flyTo({
+                center: { lat: 31.85, lng: 117.28, alt: 1000 },
+                zoom: 14,
+                duration: 2
+            });
+        }
+
+        // 重置视角
+        function resetView() {
+            map.flyTo({
+                center: { lat: 31.83, lng: 117.17, alt: 5566 },
+                zoom: 10,
+                duration: 1
+            });
+        }
+    </script>
+</body>
+</html>

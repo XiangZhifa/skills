@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 - 弹窗信息框</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        /* 自定义弹窗样式（可选） */
+        .custom-popup {
+            max-width: 300px;
+        }
+        .custom-popup .title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #3388ff;
+        }
+        .custom-popup .content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 5566 },
+            zoom: 12,
+            layers: []
+        });
+
+        // 方式一：创建带弹窗的点状实体
+        const pointWithPopup = new mars3d.graphic.PointEntity({
+            position: [117.17, 31.83, 0],
+            style: {
+                color: '#ff0000',
+                pixelSize: 12
+            },
+            // 弹窗配置
+            popup: {
+                // 弹窗标题
+                title: '示例点信息',
+                // 弹窗内容（支持 HTML）
+                html: '<div class="custom-popup">' +
+                      '<div class="title">这是一个标记点</div>' +
+                      '<div class="content">' +
+                      '经度: 117.17<br>' +
+                      '纬度: 31.83<br>' +
+                      '类型: 重要地点' +
+                      '</div></div>',
+                // 弹窗显示方式：click / hover / always
+                showClose: true,
+                // 弹窗位置偏移
+                offsetY: -20
+            },
+            attr: { name: '示例点' }
+        });
+        map.addGraphic(pointWithPopup);
+
+        // 方式二：动态创建弹窗
+        // 创建空实体，手动绑定弹窗
+        const pointEntity = new mars3d.graphic.PointEntity({
+            position: [117.25, 31.85, 0],
+            style: {
+                color: '#00ff00',
+                pixelSize: 10
+            }
+        });
+        map.addGraphic(pointEntity);
+
+        // 手动绑定弹窗内容
+        pointEntity.bindPopup('动态弹窗内容<br>经度: 117.25<br>纬度: 31.85');
+
+        // 方式三：创建多个带弹窗的点
+        const pointsData = [
+            { position: [117.20, 31.80, 0], title: '点A', info: '信息内容A' },
+            { position: [117.28, 31.88, 0], title: '点B', info: '信息内容B' },
+            { position: [117.15, 31.78, 0], title: '点C', info: '信息内容C' }
+        ];
+
+        pointsData.forEach(item => {
+            const point = new mars3d.graphic.PointEntity({
+                position: item.position,
+                style: { color: '#3388ff', pixelSize: 8 },
+                popup: {
+                    title: item.title,
+                    html: item.info,
+                    showClose: true
+                }
+            });
+            map.addGraphic(point);
+        });
+
+        // 点击地图任意位置关闭弹窗
+        map.on('click', function (e) {
+            // 关闭所有弹窗
+            map.closePopup();
+        });
+    </script>
+</body>
+</html>

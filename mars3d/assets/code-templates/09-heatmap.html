@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 - 热力图</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 20000 },
+            zoom: 10,
+            layers: []
+        });
+
+        // 热力图数据点
+        // 格式: [{ lat: 纬度, lng: 经度, value: 权重值 }, ...]
+        const heatData = [
+            { lat: 31.83, lng: 117.17, value: 1.0 },
+            { lat: 31.85, lng: 117.20, value: 0.9 },
+            { lat: 31.80, lng: 117.15, value: 0.8 },
+            { lat: 31.88, lng: 117.25, value: 0.7 },
+            { lat: 31.78, lng: 117.22, value: 0.6 },
+            { lat: 31.82, lng: 117.12, value: 0.5 },
+            { lat: 31.86, lng: 117.28, value: 0.4 },
+            { lat: 31.75, lng: 117.18, value: 0.3 },
+            { lat: 31.90, lng: 117.30, value: 0.2 },
+            { lat: 31.77, lng: 117.10, value: 0.1 }
+        ];
+
+        // 创建热力图图层
+        const heatmapLayer = new mars3d.layer.HeatLayer({
+            // 热力图数据
+            data: heatData,
+            // 热力图配置
+            options: {
+                // 热力图半径（像素）
+                radius: 30,
+                // 热力图最大透明度
+                maxOpacity: 0.8,
+                // 热力图最小透明度
+                minOpacity: 0.2,
+                // 渐变色配置
+                gradient: {
+                    0.0: '#0000ff',
+                    0.5: '#00ff00',
+                    1.0: '#ff0000'
+                }
+            },
+            // 图层名称（可选）
+            name: '热力图'
+        });
+
+        // 将热力图图层添加到地图
+        map.addLayer(heatmapLayer);
+
+        // 动态更新热力图数据
+        function updateHeatData() {
+            // 模拟数据更新
+            const newData = heatData.map(item => ({
+                ...item,
+                value: Math.random()
+            }));
+            heatmapLayer.setData(newData);
+        }
+
+        // 每5秒更新一次热力图
+        // setInterval(updateHeatData, 5000);
+    </script>
+</body>
+</html>

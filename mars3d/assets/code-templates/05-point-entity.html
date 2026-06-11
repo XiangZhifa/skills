@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - 点状实体</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 5566 },
+            zoom: 12,
+            layers: []
+        });
+
+        // 创建点状实体（Point Entity）
+        // 方式一：直接创建并添加到地图
+        const pointEntity = new mars3d.graphic.PointEntity({
+            // 位置坐标 [经度, 纬度, 高度]
+            position: [117.17, 31.83, 0],
+            // 点样式配置
+            style: {
+                // 点颜色
+                color: '#ff0000',
+                // 点像素大小
+                pixelSize: 10,
+                // 是否显示外圈
+                outline: true,
+                // 外圈颜色
+                outlineColor: '#ffffff',
+                // 外圈宽度
+                outlineWidth: 2
+            },
+            // 关联属性数据
+            attr: {
+                remark: '示例点',
+                name: '测试点A'
+            }
+        });
+        map.addGraphic(pointEntity);
+
+        // 创建图形图层管理多个实体
+        const graphicLayer = new mars3d.layer.GraphicLayer();
+        map.addLayer(graphicLayer);
+
+        // 方式二：通过数组批量添加多个点
+        const pointsData = [
+            { position: [117.20, 31.85, 0], style: { color: '#00ff00', pixelSize: 8 }, attr: { name: '点B' } },
+            { position: [117.25, 31.80, 0], style: { color: '#0000ff', pixelSize: 12 }, attr: { name: '点C' } },
+            { position: [117.15, 31.78, 0], style: { color: '#ffff00', pixelSize: 6 }, attr: { name: '点D' } }
+        ];
+
+        pointsData.forEach(item => {
+            const point = new mars3d.graphic.PointEntity(item);
+            graphicLayer.addGraphic(point);
+        });
+
+        // 点击事件示例
+        pointEntity.on('click', function (event) {
+            console.log('点击了点实体', event);
+        });
+
+        // 鼠标悬停事件示例
+        pointEntity.on('mouseover', function (event) {
+            console.log('鼠标悬停在点上');
+        });
+    </script>
+</body>
+</html>

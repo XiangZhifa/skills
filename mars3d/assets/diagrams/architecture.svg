@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1628"/>
+      <stop offset="100%" style="stop-color:#0d1f3c"/>
+    </linearGradient>
+    <linearGradient id="appGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4fd1c5"/>
+      <stop offset="100%" style="stop-color:#38b2ac"/>
+    </linearGradient>
+    <linearGradient id="mapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4299e1"/>
+      <stop offset="100%" style="stop-color:#3182ce"/>
+    </linearGradient>
+    <linearGradient id="layerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#48bb78"/>
+      <stop offset="100%" style="stop-color:#38a169"/>
+    </linearGradient>
+    <linearGradient id="controlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f6ad55"/>
+      <stop offset="100%" style="stop-color:#ed8936"/>
+    </linearGradient>
+    <linearGradient id="graphicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ed8936"/>
+      <stop offset="100%" style="stop-color:#dd6b20"/>
+    </linearGradient>
+    <linearGradient id="cesiumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9f7aea"/>
+      <stop offset="100%" style="stop-color:#805ad5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Title -->
+  <text x="400" y="45" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="26" font-weight="bold">Mars3D Architecture</text>
+  <text x="400" y="70" text-anchor="middle" fill="#a0aec0" font-family="Arial, sans-serif" font-size="14">5-Layer Architecture Diagram</text>
+
+  <!-- Layer 1: Application -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="100" width="560" height="60" rx="8" fill="url(#appGrad)"/>
+    <text x="400" y="138" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Application User Code</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M400 160 L400 185" stroke="#4fd1c5" stroke-width="3" fill="none"/>
+  <polygon points="395,180 400,190 405,180" fill="#4fd1c5"/>
+
+  <!-- Layer 2: Map -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="190" width="560" height="60" rx="8" fill="url(#mapGrad)"/>
+    <text x="400" y="228" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Map (Container)</text>
+  </g>
+
+  <!-- Arrow 2 (down) -->
+  <path d="M400 250 L400 275" stroke="#4299e1" stroke-width="3" fill="none"/>
+  <polygon points="395,270 400,280 405,270" fill="#4299e1"/>
+
+  <!-- Arrow 2 (right to Control) -->
+  <path d="M680 220 L725 220" stroke="#f6ad55" stroke-width="3" fill="none"/>
+  <polygon points="720,215 730,220 720,225" fill="#f6ad55"/>
+
+  <!-- Layer 3: Layer (Base) -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="280" width="560" height="60" rx="8" fill="url(#layerGrad)"/>
+    <text x="400" y="318" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Layer (Base)</text>
+  </g>
+
+  <!-- Layer 3.5: Control (side branch from Layer) -->
+  <g filter="url(#shadow)">
+    <rect x="730" y="190" width="60" height="60" rx="8" fill="url(#controlGrad)"/>
+    <text x="760" y="216" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Control</text>
+    <text x="760" y="232" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="9">UI</text>
+  </g>
+
+  <!-- Arrow 3 (down) -->
+  <path d="M400 340 L400 365" stroke="#48bb78" stroke-width="3" fill="none"/>
+  <polygon points="395,360 400,370 405,360" fill="#48bb78"/>
+
+  <!-- Layer 4: Graphic -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="370" width="560" height="60" rx="8" fill="url(#graphicGrad)"/>
+    <text x="400" y="408" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Graphic (Entity / Primitive)</text>
+  </g>
+
+  <!-- Arrow 4 (down) -->
+  <path d="M400 430 L400 455" stroke="#ed8936" stroke-width="3" fill="none"/>
+  <polygon points="395,450 400,460 405,450" fill="#ed8936"/>
+
+  <!-- Layer 5: Cesium Engine -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="460" width="560" height="60" rx="8" fill="url(#cesiumGrad)"/>
+    <text x="400" y="498" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Cesium Engine</text>
+  </g>
+
+  <!-- Side Labels (rotated) -->
+  <text x="40" y="130" fill="#4fd1c5" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90,40,130)">Application</text>
+  <text x="40" y="220" fill="#4299e1" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90,40,220)">Map</text>
+  <text x="40" y="310" fill="#48bb78" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90,40,310)">Layer</text>
+  <text x="40" y="400" fill="#ed8936" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90,40,400)">Graphic</text>
+  <text x="40" y="490" fill="#9f7aea" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90,40,490)">Cesium</text>
+  <text x="800" y="225" fill="#f6ad55" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" transform="rotate(90,800,225)">Control</text>
+
+  <!-- Legend -->
+  <g transform="translate(120, 545)">
+    <text x="0" y="0" fill="#a0aec0" font-family="Arial, sans-serif" font-size="12" font-weight="bold">5 Major Systems:</text>
+    <text x="0" y="18" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">Map (Container) | Layer (Base + Controls) | Graphic (Entity / Primitive) | Control (UI) | Cesium Engine</text>
+  </g>
+
+</svg>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - 绘制多边形</title>
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            center: { lat: 31.83, lng: 117.17, alt: 3000 },
+            zoom: 11,
+            layers: []
+        });
+
+        // 定义多边形坐标点数组（首尾点会自动闭合）
+        // 格式: [[经度1, 纬度1, 高度1], [经度2, 纬度2, 高度2], ...]
+        const positions = [
+            [117.15, 31.88, 0],
+            [117.28, 31.88, 0],
+            [117.28, 31.78, 0],
+            [117.15, 31.78, 0]
+        ];
+
+        // 创建多边形 graphic（矢量图形）
+        const polygonGraphic = new mars3d.graphic.PolygonPrimitive({
+            // 多边形坐标
+            positions: positions,
+            // 多边形样式配置
+            style: {
+                // 填充颜色（RGBA格式）
+                color: '#3388ff',
+                // 填充透明度
+                opacity: 0.5,
+                // 边框颜色
+                outline: true,
+                // 边框颜色
+                outlineColor: '#ffffff',
+                // 边框宽度
+                outlineWidth: 2
+            },
+            // 关联属性数据（可选）
+            attr: { remark: '示例多边形' }
+        });
+
+        // 将多边形添加到地图
+        map.addGraphic(polygonGraphic);
+
+        // 创建图形图层用于管理多个图形
+        const graphicLayer = new mars3d.layer.GraphicLayer();
+        map.addLayer(graphicLayer);
+
+        // 添加另一个带高度的多边形（立体多边形）
+        const polygonWithHeight = new mars3d.graphic.PolygonPrimitive({
+            positions: [
+                [117.20, 31.85, 0],
+                [117.25, 31.85, 0],
+                [117.25, 31.80, 0],
+                [117.20, 31.80, 0]
+            ],
+            style: {
+                color: '#ff6600',
+                opacity: 0.6,
+                // 高度（用于创建立体效果）
+                height: 500
+            }
+        });
+        graphicLayer.addGraphic(polygonWithHeight);
+    </script>
+</body>
+</html>

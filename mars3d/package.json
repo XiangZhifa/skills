@@ -1,0 +1,22 @@
+{
+  "name": "mars3d-skill",
+  "version": "1.0.0",
+  "description": "Mars3D V3.11.3 API documentation Skill",
+  "private": true,
+  "scripts": {
+    "build": "npm run setup:dts && node scripts/mars3d-tools.js build",
+    "setup:dts": "node scripts/copy-dts.js",
+    "setup:docs": "node scripts/copy-docs.js",
+    "query": "node scripts/mars3d-tools.js query",
+    "parse": "node scripts/mars3d-tools.js parse",
+    "resolve": "node scripts/mars3d-tools.js resolve",
+    "search": "node scripts/mars3d-tools.js search",
+    "find-example": "node scripts/mars3d-tools.js find-example",
+    "watch": "node scripts/sync-watcher.js",
+    "test": "node tests/run-tests.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0"
+  },
+  "engines": { "node": ">=18" }
+}

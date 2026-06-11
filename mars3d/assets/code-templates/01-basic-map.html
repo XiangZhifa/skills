@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 - 基础地图</title>
+    <!-- 引入 Mars3D CSS 样式 -->
+    <link rel="stylesheet" href="path/to/mars3d.css">
+    <style>
+        /* 全屏地图容器 */
+        html, body, #map-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- 地图容器 -->
+    <div id="map-container"></div>
+
+    <!-- 引入 Mars3D 主库 -->
+    <script src="path/to/mars3d.js"></script>
+    <script>
+        // 创建地图实例
+        const map = new mars3d.Map('map-container', {
+            // 地图中心点坐标 [经度, 纬度, 高度]
+            center: { lat: 31.83, lng: 117.17, alt: 5566 },
+            // 缩放级别
+            zoom: 10,
+            // 地图图层 - 使用默认免费底图
+            layers: []
+        });
+
+        // 地图加载完成后的回调
+        map.on(mars3d.EventType.load, function () {
+            console.log('地图加载完成');
+        });
+    </script>
+</body>
+</html>
