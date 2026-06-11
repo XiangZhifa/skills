@@ -4,8 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-XiangZhifa%2Fskills-181717?logo=github)](https://github.com/XiangZhifa/skills)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet)](./leaflet/SKILL.md)
-[![Mars3D](https://img.shields.io/badge/Mars3D-V3.11.3-2E86DE)](./mars3d/SKILL.md)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet)](./skills/leaflet/SKILL.md)
+[![Mars3D](https://img.shields.io/badge/Mars3D-V3.11.3-2E86DE)](./skills/mars3d/SKILL.md)
+[![skills.sh](https://skills.sh/b/XiangZhifa/skills)](https://skills.sh/XiangZhifa/skills)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md)
 
@@ -29,16 +30,31 @@
 
 | Skill                                              | 平台                          | 版本     | 主要内容                                                                                   |
 |----------------------------------------------------|-------------------------------|----------|--------------------------------------------------------------------------------------------|
-| [`leaflet/`](./leaflet/SKILL.md)                   | Leaflet(二维 Web 地图)        | 1.9.4    | 地图基础、图层、GeoJSON、自定义 CRS、自定义 Layer/Control/Handler、约 30 类插件             |
-| [`mars3d/`](./mars3d/SKILL.md)                     | Mars3D(基于 Cesium 的三维 GIS) | V3.11.3  | 400+ 类文档、408 个索引化示例、场景化 API 查询 & 代码生成                                  |
+| [`leaflet/`](./skills/leaflet/SKILL.md)            | Leaflet(二维 Web 地图)        | 1.9.4    | 地图基础、图层、GeoJSON、自定义 CRS、自定义 Layer/Control/Handler、约 30 类插件             |
+| [`mars3d/`](./skills/mars3d/SKILL.md)              | Mars3D(基于 Cesium 的三维 GIS) | V3.11.3  | 400+ 类文档、408 个索引化示例、场景化 API 查询 & 代码生成                                  |
 
 ---
 
 ## 快速上手
 
+### 用 `npx skills` 安装(推荐)
+
+最快的方式是 [`npx skills`](https://www.skills.sh/) CLI:
+
+```bash
+# 安装仓库里所有 skill
+npx skills add XiangZhifa/skills
+
+# 或单独安装某个 skill
+npx skills add XiangZhifa/skills --skill leaflet
+npx skills add XiangZhifa/skills --skill mars3d
+```
+
+CLI 会自动检测你装了哪些编码代理(Claude Code、OpenCode、Cursor、Codex、GitHub Copilot ……),然后把 skill 装到对应目录。匿名的安装量会进入 [skills.sh 排行榜](https://skills.sh/XiangZhifa/skills)。
+
 ### 面向 AI 代理
 
-把整个仓库放进代理的 skills 目录,或把仓库路径加到代理的 skill 加载器里。代理会自动发现 `leaflet/SKILL.md` 和 `mars3d/SKILL.md`,并根据触发关键词(`leaflet`、`L.map`、`mars3d`、`三维地图` 等)把问题路由到合适的 skill。
+把整个仓库放进代理的 skills 目录,或把仓库路径加到代理的 skill 加载器里。代理会自动发现 `skills/leaflet/SKILL.md` 和 `skills/mars3d/SKILL.md`,并根据触发关键词(`leaflet`、`L.map`、`mars3d`、`三维地图` 等)把问题路由到合适的 skill。
 
 ### 面向人类开发者
 
@@ -48,7 +64,7 @@
 2. 打开对应的 `tasks/`、`plugins/` 或 `examples/` 文件。
 3. 复制代码片段,替换坐标 / 数据 / 样式,即可上线。
 
-#### 示例 —— 第一个 Leaflet 地图(完整版见 [`leaflet/examples/01-first-map.html`](./leaflet/examples/01-first-map.html))
+#### 示例 —— 第一个 Leaflet 地图(完整版见 [`skills/leaflet/examples/01-first-map.html`](./skills/leaflet/examples/01-first-map.html))
 
 ```html
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -63,7 +79,7 @@
 </script>
 ```
 
-#### 示例 —— Mars3D 基础地图(完整版见 [`mars3d/assets/code-templates/01-basic-map.html`](./mars3d/assets/code-templates/01-basic-map.html))
+#### 示例 —— Mars3D 基础地图(完整版见 [`skills/mars3d/assets/code-templates/01-basic-map.html`](./skills/mars3d/assets/code-templates/01-basic-map.html))
 
 ```html
 <link href="https://cdn.jsdelivr.net/npm/mars3d@3.11.3/dist/mars3d.css" rel="stylesheet" />
@@ -88,26 +104,28 @@ open-skills/
 ├── README.md              ← 英文版(默认入口)
 ├── README.zh-CN.md        ← 你正在读的中文版
 ├── LICENSE                ← MIT 协议
+├── skills.sh.json         ← skills.sh 排行榜分组清单
 │
-├── leaflet/               ← Skill: Leaflet 1.9.4(二维地图)
-│   ├── SKILL.md           ←   入口文件,触发关键词,任务索引
-│   ├── tasks/             ←   9 篇任务指南(01-setup → 09-best-practices)
-│   ├── examples/          ←   8 个可运行的 HTML 示例
-│   ├── plugins/           ←   2 篇插件指南(10 核心 + 27 其他)
-│   ├── reference/         ←   API 速查(字母索引、工厂函数、事件类型 ……)
-│   └── assets/docs/       ←   300+ 插件文档(markdown)
-│
-└── mars3d/                ← Skill: Mars3D V3.11.3(三维 WebGIS)
-    ├── SKILL.md           ←   入口文件,场景模板,脚本说明
-    ├── package.json       ←   命令行:build / query / search / find-example
-    ├── scripts/           ←   mars3d-tools.js, copy-dts.js, sync-watcher.js
-    ├── references/        ←   mars3d.d.ts, 类索引
-    ├── assets/
-    │   ├── docs/          ←   400+ 类 HTML 文档
-    │   ├── examples/      ←   408 个索引化的可运行示例
-    │   ├── code-templates/←   10 个起步模板
-    │   └── diagrams/      ←   architecture.svg 架构图
-    └── tests/             ←   CLI 烟雾测试
+└── skills/                ← npx skills CLI 自动发现的标准位置
+    ├── leaflet/           ← Skill: Leaflet 1.9.4(二维地图)
+    │   ├── SKILL.md       ←   入口文件,触发关键词,任务索引
+    │   ├── tasks/         ←   9 篇任务指南(01-setup → 09-best-practices)
+    │   ├── examples/      ←   8 个可运行的 HTML 示例
+    │   ├── plugins/       ←   2 篇插件指南(10 核心 + 27 其他)
+    │   ├── reference/     ←   API 速查(字母索引、工厂函数、事件类型 ……)
+    │   └── assets/docs/   ←   300+ 插件文档(markdown)
+    │
+    └── mars3d/            ← Skill: Mars3D V3.11.3(三维 WebGIS)
+        ├── SKILL.md       ←   入口文件,场景模板,脚本说明
+        ├── package.json   ←   命令行:build / query / search / find-example
+        ├── scripts/       ←   mars3d-tools.js, copy-dts.js, sync-watcher.js
+        ├── references/    ←   mars3d.d.ts, 类索引
+        ├── assets/
+        │   ├── docs/      ←   400+ 类 HTML 文档
+        │   ├── examples/  ←   408 个索引化的可运行示例
+        │   ├── code-templates/←   10 个起步模板
+        │   └── diagrams/  ←   architecture.svg 架构图
+        └── tests/         ←   CLI 烟雾测试
 ```
 
 ---
@@ -144,7 +162,7 @@ assets/docs/   ←   每个主题的深度 markdown 文档
 
 欢迎贡献。新增一个 skill 的步骤:
 
-1. 在根目录创建 `<skill-name>/` 目录。
+1. 在 `skills/` 下创建子目录,例如 `skills/<skill-name>/`(这是 `npx skills` CLI 自动发现的标准布局)。
 2. 添加 `<skill-name>/SKILL.md`,使用标准 frontmatter(name、带触发关键词的 description、license、metadata、version),以及同样的骨架:tasks / examples / reference / assets。
 3. 在 `README.md` 和 `README.zh-CN.md` 的**已收录 Skills** 表格里新增一行。
 4. 跑通 skill 自带的烟雾测试,确认示例在浏览器里**无需构建步骤**就能直接打开。

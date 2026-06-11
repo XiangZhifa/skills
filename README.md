@@ -4,8 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-XiangZhifa%2Fskills-181717?logo=github)](https://github.com/XiangZhifa/skills)
-[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet)](./leaflet/SKILL.md)
-[![Mars3D](https://img.shields.io/badge/Mars3D-V3.11.3-2E86DE)](./mars3d/SKILL.md)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet)](./skills/leaflet/SKILL.md)
+[![Mars3D](https://img.shields.io/badge/Mars3D-V3.11.3-2E86DE)](./skills/mars3d/SKILL.md)
+[![skills.sh](https://skills.sh/b/XiangZhifa/skills)](https://skills.sh/XiangZhifa/skills)
 
 [中文文档](./README.zh-CN.md) · [English](./README.md)
 
@@ -29,16 +30,31 @@ Every skill follows the [Agent Skills](https://agentskills.io) convention so any
 
 | Skill                                              | Platform                       | Version  | Highlights                                                                                 |
 |----------------------------------------------------|--------------------------------|----------|--------------------------------------------------------------------------------------------|
-| [`leaflet/`](./leaflet/SKILL.md)                   | Leaflet (2D Web map)           | 1.9.4    | Map basics, layers, GeoJSON, custom CRS, custom Layer/Control/Handler, ~30 plugin categories |
-| [`mars3d/`](./mars3d/SKILL.md)                     | Mars3D (3D WebGIS on Cesium)   | V3.11.3  | 400+ class docs, 408 cataloged examples, scenario-driven API lookup & code generation      |
+| [`leaflet/`](./skills/leaflet/SKILL.md)            | Leaflet (2D Web map)           | 1.9.4    | Map basics, layers, GeoJSON, custom CRS, custom Layer/Control/Handler, ~30 plugin categories |
+| [`mars3d/`](./skills/mars3d/SKILL.md)              | Mars3D (3D WebGIS on Cesium)   | V3.11.3  | 400+ class docs, 408 cataloged examples, scenario-driven API lookup & code generation      |
 
 ---
 
 ## Quick Start
 
+### Install with the `skills` CLI (recommended)
+
+The fastest way to grab these skills is the [`npx skills`](https://www.skills.sh/) CLI:
+
+```bash
+# Install all skills from this repo
+npx skills add XiangZhifa/skills
+
+# Or install a single skill
+npx skills add XiangZhifa/skills --skill leaflet
+npx skills add XiangZhifa/skills --skill mars3d
+```
+
+The CLI auto-detects which coding agents you have installed (Claude Code, OpenCode, Cursor, Codex, GitHub Copilot, …) and installs the skills into the right directories. Anonymous install counts feed the [skills.sh leaderboard](https://skills.sh/XiangZhifa/skills).
+
 ### For AI Agents
 
-Drop the whole repository into your agent's skills directory, or add the repo path to your agent's skill loader. The agent will then auto-discover `leaflet/SKILL.md` and `mars3d/SKILL.md` and route queries to the right skill based on trigger keywords (`leaflet`, `L.map`, `mars3d`, `三维地图`, etc.).
+Drop the whole repository into your agent's skills directory, or add the repo path to your agent's skill loader. The agent will then auto-discover `skills/leaflet/SKILL.md` and `skills/mars3d/SKILL.md` and route queries to the right skill based on trigger keywords (`leaflet`, `L.map`, `mars3d`, `三维地图`, etc.).
 
 ### For Humans
 
@@ -48,7 +64,7 @@ Open any `SKILL.md` in the skill directory — it is the single entry point. Fro
 2. Open the corresponding file in `tasks/`, `plugins/`, or `examples/`.
 3. Copy the snippet, adapt the coordinates / data / style, ship it.
 
-#### Example — first Leaflet map (see [`leaflet/examples/01-first-map.html`](./leaflet/examples/01-first-map.html))
+#### Example — first Leaflet map (see [`skills/leaflet/examples/01-first-map.html`](./skills/leaflet/examples/01-first-map.html))
 
 ```html
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -63,7 +79,7 @@ Open any `SKILL.md` in the skill directory — it is the single entry point. Fro
 </script>
 ```
 
-#### Example — Mars3D basic map (see [`mars3d/assets/code-templates/01-basic-map.html`](./mars3d/assets/code-templates/01-basic-map.html))
+#### Example — Mars3D basic map (see [`skills/mars3d/assets/code-templates/01-basic-map.html`](./skills/mars3d/assets/code-templates/01-basic-map.html))
 
 ```html
 <link href="https://cdn.jsdelivr.net/npm/mars3d@3.11.3/dist/mars3d.css" rel="stylesheet" />
@@ -88,26 +104,28 @@ open-skills/
 ├── README.md              ← you are here (English, default)
 ├── README.zh-CN.md        ← 中文版说明
 ├── LICENSE                ← MIT
+├── skills.sh.json         ← leaderboard grouping manifest for skills.sh
 │
-├── leaflet/               ← Skill: Leaflet 1.9.4 (2D maps)
-│   ├── SKILL.md           ←   entry point, trigger keywords, task index
-│   ├── tasks/             ←   9 task guides (01-setup → 09-best-practices)
-│   ├── examples/          ←   8 runnable HTML examples
-│   ├── plugins/           ←   2 plugin guides (10 core + 27 others)
-│   ├── reference/         ←   API cheatsheet (alphabetical class index, factory funcs, …)
-│   └── assets/docs/       ←   300+ plugin documentation files (markdown)
-│
-└── mars3d/                ← Skill: Mars3D V3.11.3 (3D WebGIS)
-    ├── SKILL.md           ←   entry point, scenario templates, scripts
-    ├── package.json       ←   CLI: build / query / search / find-example
-    ├── scripts/           ←   mars3d-tools.js, copy-dts.js, sync-watcher.js
-    ├── references/        ←   mars3d.d.ts, class index
-    ├── assets/
-    │   ├── docs/          ←   400+ class HTML documentation
-    │   ├── examples/      ←   408 indexed runnable examples
-    │   ├── code-templates/←   10 starter templates
-    │   └── diagrams/      ←   architecture.svg
-    └── tests/             ←   smoke tests for the CLI
+└── skills/                ← canonical location for the npx skills CLI auto-discovery
+    ├── leaflet/           ← Skill: Leaflet 1.9.4 (2D maps)
+    │   ├── SKILL.md       ←   entry point, trigger keywords, task index
+    │   ├── tasks/         ←   9 task guides (01-setup → 09-best-practices)
+    │   ├── examples/      ←   8 runnable HTML examples
+    │   ├── plugins/       ←   2 plugin guides (10 core + 27 others)
+    │   ├── reference/     ←   API cheatsheet (alphabetical class index, factory funcs, …)
+    │   └── assets/docs/   ←   300+ plugin documentation files (markdown)
+    │
+    └── mars3d/            ← Skill: Mars3D V3.11.3 (3D WebGIS)
+        ├── SKILL.md       ←   entry point, scenario templates, scripts
+        ├── package.json   ←   CLI: build / query / search / find-example
+        ├── scripts/       ←   mars3d-tools.js, copy-dts.js, sync-watcher.js
+        ├── references/    ←   mars3d.d.ts, class index
+        ├── assets/
+        │   ├── docs/      ←   400+ class HTML documentation
+        │   ├── examples/  ←   408 indexed runnable examples
+        │   ├── code-templates/←   10 starter templates
+        │   └── diagrams/  ←   architecture.svg
+        └── tests/         ←   smoke tests for the CLI
 ```
 
 ---
@@ -144,7 +162,7 @@ Use the task index in `SKILL.md` to jump to the right file. The skill design is 
 
 Contributions are welcome. To add a new skill:
 
-1. Create a top-level directory `<skill-name>/`.
+1. Create a top-level directory under `skills/`, e.g. `skills/<skill-name>/` (the layout the `npx skills` CLI auto-discovers).
 2. Add `<skill-name>/SKILL.md` with the standard frontmatter (name, description with trigger keywords, license, metadata, version) and the same skeleton: tasks / examples / reference / assets.
 3. Add a row to the **Available Skills** table in both `README.md` and `README.zh-CN.md`.
 4. Run any smoke tests in the skill and verify examples open directly in a browser without a build step.

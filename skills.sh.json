@@ -1,0 +1,14 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "WebGIS",
+      "description": "Open-source WebGIS development skills for 2D and 3D map platforms.",
+      "skills": [
+        "leaflet",
+        "mars3d"
+      ]
+    }
+  ]
+}
