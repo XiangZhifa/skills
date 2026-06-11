@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaflet 1.9.4 — MarkerCluster</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <style>body{margin:0;font-family:system-ui} #map{height:400px}</style>
+</head>
+<body>
+  <p style="padding:8px;margin:0;font:13px/1.5 system-ui">1000 个随机 marker，自动按缩放级别聚合。</p>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    const map = L.map('map').setView([0, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    // MarkerClusterGroup 是聚合容器，所有 marker 放进去
+    // - chunkedLoading: 分批加载，> 1000 点必开
+    // - showCoverageOnHover: 鼠标悬浮在 cluster 上时显示其覆盖范围
+    const cluster = L.markerClusterGroup({
+      chunkedLoading: true,
+      showCoverageOnHover: false,
+      maxClusterRadius: 80
+    });
+
+    // 1000 个随机点（伦敦周围 ±25 度）
+    for (let i = 0; i < 1000; i++) {
+      const m = L.marker([
+        51.5  + (Math.random() - 0.5) * 50,
+        -0.09 + (Math.random() - 0.5) * 50
+      ]).bindPopup(`Point #${i + 1}`);
+      cluster.addLayer(m);
+    }
+    map.addLayer(cluster);
+
+    // 验证聚合状态
+    cluster.on('clusteringend', () => {
+      console.log(`Aggregated into ${cluster.getAllChildMarkers().length} points`);
+    });
+  </script>
+</body>
+</html>

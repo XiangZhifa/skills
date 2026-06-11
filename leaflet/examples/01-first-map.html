@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaflet 1.9.4 — First Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+  <style>body{margin:0;font-family:system-ui} #map{height:400px}</style>
+</head>
+<body>
+  <h3 style="padding:8px;margin:0">我的第一个 Leaflet 地图</h3>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <script>
+    // 1) 创建 map：传入 div id 字符串或 HTMLElement
+    // 第二个参数 options 可省略 center/zoom，后面用 setView 调整
+    const map = L.map('map').setView([51.505, -0.09], 13);
+
+    // 2) 加底图：OpenStreetMap 公共瓦片
+    // attribution 必填，否则违反 OSM 使用条款
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    // 3) 加一个 marker，绑 popup
+    L.marker([51.5, -0.09])
+      .addTo(map)
+      .bindPopup('<b>Hello!</b><br>I am a popup.')
+      .openPopup();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaflet 1.9.4 — CRS.Simple (Image / Game Map)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+  <style>body{margin:0;font-family:system-ui;background:#222;color:#fff} #map{height:400px;background:#333} .hint{padding:8px;font:13px/1.5 system-ui}</style>
+</head>
+<body>
+  <p class="hint">CRS.Simple 把地图看作平面像素坐标。常见用途：室内图、游戏地图、平面图。这里用一个 1000×1000 的占位图演示。</p>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <script>
+    // 关键：crs: L.CRS.Simple
+    // y 轴向上是 Leaflet 的惯例，但 imageOverlay 时要相应反转
+    const bounds = [[0, 0], [1000, 1000]];
+
+    const map = L.map('map', {
+      crs: L.CRS.Simple,
+      minZoom: -2,             // 允许缩小
+      maxZoom: 4,
+      zoomSnap: 0.25           // 更细的缩放粒度
+    });
+
+    // imageOverlay 的 url 可以是占位图 / 游戏地图 / 室内平面图
+    L.imageOverlay('https://placehold.co/1000x1000/333333/cccccc?text=Game+Map', bounds).addTo(map);
+    map.fitBounds(bounds);
+
+    // 在平面图上添加 POI：用普通 marker 即可
+    L.marker([500, 250]).addTo(map).bindPopup('起点');
+    L.marker([500, 750]).addTo(map).bindPopup('终点');
+
+    // 画路径
+    L.polyline([[500, 250], [500, 500], [500, 750]], {
+      color: 'orange', weight: 4
+    }).addTo(map);
+  </script>
+</body>
+</html>
