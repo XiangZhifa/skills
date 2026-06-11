@@ -6,7 +6,6 @@
 [![GitHub](https://img.shields.io/badge/GitHub-XiangZhifa%2Fskills-181717?logo=github)](https://github.com/XiangZhifa/skills)
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet)](./skills/leaflet/SKILL.md)
 [![Mars3D](https://img.shields.io/badge/Mars3D-V3.11.3-2E86DE)](./skills/mars3d/SKILL.md)
-[![skills.sh](https://skills.sh/b/XiangZhifa/skills)](https://skills.sh/XiangZhifa/skills)
 
 [English](./README.md) · [中文文档](./README.zh-CN.md)
 
